@@ -19,11 +19,12 @@ from myapp import views
 from django.contrib.auth import views as auth_views
     
 urlpatterns = [
-    path('', views.home, name='base'),
+    path('', views.login, name='login'),
     path('base/', views.home, name='base'),
     path('blog/read/<int:id>/', views.read, name='read'),
     path('blog/append/<int:id>/', views.append, name='append'),
     path('blog/delete/<int:id>/', views.delete, name='delete'),
-    path('login/',auth_views.LoginView.as_view(template_name='myapp/login.html'),name='login'),
-    path('register/',auth_views.LoginView.as_view(template_name='myapp/register.html'),name='register'),
+    path('login/',views.login,name='login'),
+    path('register/',views.register,name='register'),
+    path('logout/',views.log_out,name='logout'),
     ]

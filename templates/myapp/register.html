@@ -1,67 +1,22 @@
+{% load static %}
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Registration Form</title>
+    <title>Register</title>
+    <link rel="stylesheet" href="{% static 'myapp/style.css' %}" />
   </head>
   <body>
-    <div>
+    <div class="registration-container">
       <form method="post">
-        {% csrf_token %}
+        {% csrf_token %} {{ form.as_p }}
 
-        <h3>Register</h3>
+        <p>
+          Already have an account?
+          <a href="{% url 'login' %}">Login</a>
+        </p>
 
-        {% if messages %}
-        <div class="alert alert-primary" role="alert">
-          {% for message in messages %} {{ message }} {% endfor %}
-        </div>
-        {% endif %}
-
-        <div class="form-group">
-          <label for="input">First name</label>
-          <input
-            type="text"
-            class="form-control"
-            id="first_name"
-            placeholder="Enter First name"
-            name="first_name"
-            required
-          />
-
-          <label for="input">Last name</label>
-          <input
-            type="text"
-            name="last_name"
-            class="form-control"
-            id="last_name"
-            placeholder="Enter Last name"
-            required
-          />
-
-          <label for="input">Username</label>
-          <input
-            type="text"
-            class="form-control"
-            name="username"
-            id="username"
-            placeholder="Enter username"
-            required
-          />
-
-          <label for="input">Password</label>
-          <input
-            type="password"
-            class="form-control"
-            name="password"
-            id="password"
-            placeholder="Password"
-            required
-          />
-        </div>
-
-        <p>Already have an account <a href="/login/">Login</a></p>
-        <button type="submit" class="btn btn-primary">Submit</button>
+        <button type="submit" class="btn">Submit</button>
       </form>
     </div>
   </body>

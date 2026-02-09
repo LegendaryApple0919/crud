@@ -1,0 +1,100 @@
+
+.login-container {
+    display: flex;
+    justify-content: center;
+    width: 300px;
+    margin: auto;
+}
+
+.registration-container {
+    display: flex;
+    justify-content: center;
+    width: 300px;
+    margin: auto;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f2f2f2;
+}
+ 
+.top-bar {
+    position: fixed;
+    top: 15px;
+    right: 20px;
+}
+
+.login-btn,
+.logout-form button {
+    background: #333;
+    color: white;
+    padding: 8px 14px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.logout-form {
+    display: inline;
+}
+
+.layout {
+    display: flex;
+    padding: 80px 20px 20px;
+    gap: 20px;
+}
+
+.left-panel {
+    width: 45%;
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+.right-panel {
+    width: 55%;
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+.right-panel h2 {
+    margin-top: 0;
+}
+
+.author {
+    font-style: italic;
+    color: #666;
+}
+
+.content {
+    margin-top: 15px;
+    line-height: 1.6;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+}
+
+th {
+    background: #333;
+    color: white;
+}
+
+a {
+    margin-right: 10px;
+    color: #007bff;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}

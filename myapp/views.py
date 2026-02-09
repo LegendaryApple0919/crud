@@ -1,11 +1,9 @@
-from pyexpat.errors import messages
 from django.shortcuts import redirect, render, get_object_or_404
 from .forms import Blog_form
 from .models import BlogModel
 from django.http import Http404
-from django.contrib.auth.decorators import login_required
-from django.contrib.auth.models import User
-from django.contrib.auth import authenticate, login
+from django.contrib.auth.forms import UserCreationForm, AuthenticationForm
+from django.contrib.auth import login,logout
 # Create your views here.
 
 def home(request):
@@ -59,31 +57,31 @@ def delete(request, id = None):
         return redirect('base')
     return render(request, 'myapp/remove.html')
 
-
-
+def login(request):
+    if request.method == 'POST':
+        form = AuthenticationForm(request,data=request.POST)
+        if form.is_valid():
+            return redirect('base')
+    else:
+        form = AuthenticationForm()
+    context = {
+        'form': form
+    }       
+    return render(request, 'myapp/login.html', context = context)
 
 def register(request):
     if request.method == 'POST':
-        first_name = request.POST.get('first_name')
-        last_name = request.POST.get('last_name')
-        username = request.POST.get('username')
-        password = request.POST.get('password')
-        user = User.objects.filter(username=username)
-        
-        if user.exists():
-            messages.info(request, "Username already taken!")
-            return redirect('/register/')
-        
-        user = User.objects.create_user(
-            first_name=first_name,
-            last_name=last_name,
-            username=username   
-        )
-        
-        user.set_password(password)
-        user.save()
-        
-        messages.info(request, "Account created Successfully!")
-        return redirect('/register/')
-    
-    return render(request, 'register.html')
+        form = UserCreationForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect('login')
+    else:
+        form = UserCreationForm()
+    context = {
+        'form': form}
+    return render(request, 'myapp/register.html', context = context)
+
+def log_out(request):
+    if request.method == 'POST':
+        logout(request)
+        return redirect('login')

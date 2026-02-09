@@ -1,36 +1,57 @@
+{% load static %}
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="{% static 'myapp/style.css' %}" />
     <title>Base</title>
   </head>
-  <body>
-    {%if data %}
-    <table>
-      <tr>
-        <th>Title</th>
-        <th>Author</th>
-        <th>Content</th>
-      </tr>
-      {% for i in data %}
-      <tr>
-        <td>{{i.title}}</td>
-        <td>{{i.author}}</td>
-        <td>{{i.content}}</td>
-        <td><a href="{% url 'read' id=i.id %}">Read content</a></td>
-        <td><a href="{% url 'append' id=i.id %}">Edit</a></td>
-        <td><a href="{% url 'delete' id=i.id %}">Delete</a></td>
-      </tr>
-      {% endfor %}
-      {%else%}
-      <h3>No Data</h3>
-      {% endif %}
 
-      <h1>Add New Data</h1>
-    <form method="post">
-      {{form.as_p}}
-      {% csrf_token %}
-      <button value="submit" type = "submit ">Submit</button>
+  <body>
+    <header class="top-bar">
+      <form class="logout-form" action="{% url 'logout' %}" method="post">
+        {% csrf_token %}
+        <button type="submit">Logout</button>
+      </form>
+    </header>
+
+    <div class="layout">
+      <div class="left-panel">
+        <h2>Posts</h2>
+
+        {% if data %}
+        <table>
+          <tr>
+            <th>Title</th>
+            <th>Author</th>
+            <th>Actions</th>
+          </tr>
+
+          {% for i in data %}
+          <tr>
+            <td>{{ i.title }}</td>
+            <td>{{ i.author }}</td>
+            <td>
+              <a href="{% url 'read' i.id %}">View</a>
+              <a href="{% url 'append' i.id %}">Edit</a>
+              <a href="{% url 'delete' i.id %}">Delete</a>
+            </td>
+          </tr>
+          {% endfor %}
+        </table>
+        {% else %}
+        <p>No data available</p>
+        {% endif %}
+      </div>
+
+      <div class="right-panel">
+        <h1>Add New Data</h1>
+        <form method="post">
+          {{form.as_p}} {% csrf_token %}
+          <button value="submit" type="submit ">Submit</button>
+        </form>
+      </div>
+    </div>
   </body>
 </html>

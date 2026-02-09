@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Edit</title>
+  </head>
+  <body>
+    <h1>Editing</h1>
+    <form method="post">
+      {{ form.as_p }} {% csrf_token %}
+      <button type="submit">Update</button>
+    </form>
+    <a href="{% url 'base' %}">Back</a>
+  </body>
+</html>

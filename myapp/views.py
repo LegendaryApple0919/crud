@@ -3,7 +3,9 @@ from .forms import Blog_form
 from .models import BlogModel
 from django.http import Http404
 from django.contrib.auth.forms import UserCreationForm, AuthenticationForm
-from django.contrib.auth import login,logout
+from django.contrib.auth.models import User
+from django.contrib.auth import login ,logout
+from django.contrib.auth.decorators import login_required
 # Create your views here.
 
 def home(request):
@@ -30,7 +32,7 @@ def read(request, id = None):
     }
     return render(request, 'myapp/read.html', context=context)
 
-
+@login_required 
 def append(request, id = None):
     if id is None:
         raise Http404("Item not found")
@@ -47,7 +49,7 @@ def append(request, id = None):
     }
     return render(request, 'myapp/append.html', context=context)
 
-
+@login_required
 def delete(request, id = None):
     if request.method == 'POST':
         if id is None:
@@ -57,10 +59,12 @@ def delete(request, id = None):
         return redirect('base')
     return render(request, 'myapp/remove.html')
 
-def login(request):
+def log_in(request):
     if request.method == 'POST':
         form = AuthenticationForm(request,data=request.POST)
         if form.is_valid():
+            user = form.get_user()
+            login(request, user) 
             return redirect('base')
     else:
         form = AuthenticationForm()
@@ -80,6 +84,16 @@ def register(request):
     context = {
         'form': form}
     return render(request, 'myapp/register.html', context = context)
+
+def guest_login(request):
+    guest_user, created = User.objects.get_or_create(
+        username='guest'
+    )
+    guest_user.set_unusable_password()
+    guest_user.save()
+
+    login(request, guest_user)
+    return redirect('base')
 
 def log_out(request):
     if request.method == 'POST':

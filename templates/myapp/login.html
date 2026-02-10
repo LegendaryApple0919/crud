@@ -12,8 +12,16 @@
       <form class="login-form" method="post">
         <h3>Login</h3>
         {{form.as_p}} {% csrf_token %}
-        <p>Don't have an account <a href="/register/">Register</a></p>
-        <button type="submit" class="btn">Submit</button>
+        <p>Don't have an account? <a href="/register/">Register</a></p>
+        <button type="submit" class="btn">Login</button>
+      </form>
+      <form
+        method="post"
+        action="{% url 'guest_login' %}"
+        class="login-container"
+      >
+        {% csrf_token %}
+        <button class="guest-btn">Login as Guest</button>
       </form>
     </div>
   </body>

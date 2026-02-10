@@ -24,7 +24,8 @@ urlpatterns = [
     path('blog/read/<int:id>/', views.read, name='read'),
     path('blog/append/<int:id>/', views.append, name='append'),
     path('blog/delete/<int:id>/', views.delete, name='delete'),
-    path('login/',views.login,name='login'),
+    path('login/',views.log_in,name='login'),
     path('register/',views.register,name='register'),
+    path('guest-login/', views.guest_login, name='guest_login'),
     path('logout/',views.log_out,name='logout'),
     ]

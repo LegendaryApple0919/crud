@@ -34,8 +34,10 @@
             <td>{{ i.author }}</td>
             <td>
               <a href="{% url 'read' i.id %}">View</a>
-              <a href="{% url 'append' i.id %}">Edit</a>
+              {% if user.is_authenticated and user.username != 'guest' %} |
+              <a href="{% url 'append' i.id %}">Edit</a> |
               <a href="{% url 'delete' i.id %}">Delete</a>
+              {% endif %}
             </td>
           </tr>
           {% endfor %}
@@ -46,11 +48,15 @@
       </div>
 
       <div class="right-panel">
-        <h1>Add New Data</h1>
+        {% if user.is_authenticated and user.username != 'guest' %}
         <form method="post">
           {{form.as_p}} {% csrf_token %}
           <button value="submit" type="submit ">Submit</button>
         </form>
+        {%else%}
+        <h1>Add New Data</h1>
+        <p>Login to add new data</p>
+        {% endif %}
       </div>
     </div>
   </body>
